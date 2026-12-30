@@ -1,0 +1,40 @@
+# Every yadgarhq repo carries pre-commit (D59). Hook failure is signal, not
+# obstacle: fix the cause and re-stage. Never --no-verify.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+      - id: check-added-large-files
+        args: [--enforce-all]
+      - id: check-yaml
+      - id: check-json
+
+  # Shared, from yadgarhq/actions (D62). IMMUTABLE rev: pre-commit caches a rev
+  # at first install and never re-resolves it. Same rev as yadgarhq/block.
+  - repo: https://github.com/yadgarhq/actions
+    rev: v1.89.1
+    hooks:
+      - id: gitleaks
+      - id: prettier
+      - id: hadolint
+      - id: actionlint
+
+  # LOCAL: this repository's own validator tests (SD2 adds scripts/tests/).
+  # `always_run` with `pass_filenames: false`, as in yadgarhq/block. Until
+  # scripts/tests/ exists, pytest exit 5 (no tests collected) is not a pass, so
+  # the hook is guarded by the directory's presence.
+  - repo: local
+    hooks:
+      - id: pytest-scripts
+        name: pytest scripts/tests
+        language: python
+        additional_dependencies: ["pytest==9.1.1", "pyyaml==6.0.3"]
+        entry: bash -c 'if [ -d scripts/tests ]; then exec pytest scripts/tests/ -q; fi'
+        pass_filenames: false
+        always_run: true
