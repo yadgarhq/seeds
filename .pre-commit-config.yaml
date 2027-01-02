@@ -18,12 +18,13 @@ repos:
   # Shared, from yadgarhq/actions (D62). IMMUTABLE rev: pre-commit caches a rev
   # at first install and never re-resolves it. Same rev as yadgarhq/block.
   - repo: https://github.com/yadgarhq/actions
-    rev: v1.89.1
+    rev: v1.111.2
     hooks:
       - id: gitleaks
       - id: prettier
       - id: hadolint
       - id: actionlint
+      - id: no-test-skips
 
   # LOCAL: this repository's own validator tests (SD2 adds scripts/tests/).
   # `always_run` with `pass_filenames: false`, as in yadgarhq/block. Until
