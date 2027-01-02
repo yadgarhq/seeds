@@ -18,7 +18,7 @@ repos:
   # Shared, from yadgarhq/actions (D62). IMMUTABLE rev: pre-commit caches a rev
   # at first install and never re-resolves it. Same rev as yadgarhq/block.
   - repo: https://github.com/yadgarhq/actions
-    rev: v1.111.2
+    rev: v1.114.0
     hooks:
       - id: gitleaks
       - id: prettier
